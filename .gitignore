@@ -137,3 +137,17 @@ notebooks/01_test_packages.py
 
 # Internal documentation (not for public repository)
 .documentations/
+# baseline (2026-10-08)
+.env.*
+*.pem
+*.key
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.npy
+*.npz
+*.ply
+*.stl
+*.obj
+*.off
