@@ -13,7 +13,7 @@ setup(
     description="Collection of Point Cloud Evaluation Metrics for PyTorch",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/pytorch-pcd-metrics",
+    url="https://github.com/superbijk/pytorch-pcd-metrics",
     packages=find_packages(include=["pytorch_pcd_metrics*"]),
     classifiers=[
         "Development Status :: 3 - Alpha",
@@ -23,6 +23,7 @@ setup(
         "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.14",
         "Topic :: Scientific/Engineering :: Artificial Intelligence",
     ],
     python_requires=">=3.9",

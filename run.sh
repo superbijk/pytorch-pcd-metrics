@@ -142,27 +142,6 @@ install_wrapper() {
 run_tests() {
     print_header "Running Tests"
 
-    if [ ! -f "$PROJECT_ROOT/notebooks/test_evaluation_metrics.ipynb" ]; then
-        print_error "Test notebook not found!"
-        return 1
-    fi
-
-    print_info "Opening test notebook..."
-    cd "$PROJECT_ROOT/notebooks"
-
-    if command -v jupyter &> /dev/null; then
-        jupyter notebook test_evaluation_metrics.ipynb
-    else
-        print_error "Jupyter not found! Install with: pip install jupyter"
-        print_info "Or activate the 'gen3d' environment: conda activate gen3d"
-        return 1
-    fi
-}
-
-# Function to run tests
-run_tests() {
-    print_header "Running Tests"
-
     ensure_conda_env || return 1
 
     cd "$PROJECT_ROOT"
