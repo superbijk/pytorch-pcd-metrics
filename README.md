@@ -2,6 +2,7 @@
 
 - All rights reserved to the original owners.
 - Tested with Python 3.9.25, PyTorch 2.8.0+cu128, CUDA 12.8 on Ubuntu 24.04 (WSL)
+- Tested with Python 3.14.11, PyTorch 2.11.0+cu128, CUDA 12.8 natively on Windows 11 (RTX 5080). On the same point clouds the two systems agree to a relative difference of 1.1e-7.
 - Original packages were modified (`setup.py`, CUDA files: `*.cu`, `*.cpp`) to accommodate builds for code that was originally written against mostly PyTorch 1.x. The build scripts in this repository adapt earlier torch 1.x CUDA build flags so the extension can be built with newer PyTorch/CUDA toolchains.
 
 ## Installation
@@ -11,6 +12,15 @@ cd sources/modified/MSN__emd && pip install .              # Install individual 
 pip install .                                              # Install wrapper
 bash run.sh                                                # Interactive menu
 ```
+
+### Windows
+
+```bat
+build_windows.bat C:\path\to\env\python.exe
+```
+
+It builds and installs the four packages without WSL. It needs the Visual Studio 2019 C++ Build Tools, a Windows SDK, and an
+environment with torch, setuptools, wheel and ninja. The head of the file names the settings for other CUDA folders.
 
 ## Included Metrics
 
