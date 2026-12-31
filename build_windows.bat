@@ -42,4 +42,6 @@ for %%d in (MSN__emd PointFlow__pytorch_structural_losses daerduoCarey__PyTorchE
     echo === %%d
     "%PY%" -m pip install --no-build-isolation --no-deps --force-reinstall "%ROOT%sources\modified\%%d" || exit /b 1
 )
-echo All four packages are installed.
+echo === wrapper
+"%PY%" -m pip install --no-build-isolation --no-deps --force-reinstall "%ROOT%." || exit /b 1
+echo The four packages and the wrapper are installed.

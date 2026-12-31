@@ -19,7 +19,7 @@ bash run.sh                                                # Interactive menu
 build_windows.bat C:\path\to\env\python.exe
 ```
 
-It builds and installs the four packages without WSL. It needs the Visual Studio 2019 C++ Build Tools, a Windows SDK, and an
+It builds and installs the four packages and the wrapper without WSL. It needs the Visual Studio 2019 C++ Build Tools, a Windows SDK, and an
 environment with torch, setuptools, wheel and ninja. The head of the file names the settings for other CUDA folders.
 
 ## Included Metrics
