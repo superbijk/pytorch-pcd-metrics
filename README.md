@@ -31,9 +31,11 @@ The CUDA compiler (`nvcc`) must be the same version as the CUDA of your PyTorch,
 ### Windows
 
 Install the Visual Studio 2019 C++ Build Tools and a Windows SDK. The Python environment needs PyTorch, NumPy, SciPy,
-scikit-learn, setuptools, wheel and ninja. Then pass its `python.exe` to the script, which builds everything:
+scikit-learn, setuptools, wheel and ninja. Conda adds the CUDA compiler to it. Then pass its `python.exe` to the script,
+which builds everything:
 
 ```bat
+conda install -c conda-forge cuda-nvcc=12.8 cuda-cudart-dev=12.8 cuda-cccl=12.8
 build_windows.bat C:\path\to\env\python.exe
 ```
 

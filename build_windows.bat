@@ -2,14 +2,15 @@
 REM Builds the four CUDA packages natively on Windows and installs them into one Python environment.
 REM   build_windows.bat C:\path\to\env\python.exe
 REM Needs: Visual Studio 2019 Build Tools (C++), a Windows SDK, and torch with ninja in that environment.
-REM   PCD_CUDA_HOME    the CUDA compiler of the same version as torch's (12.8 for cu128)
+REM   PCD_CUDA_HOME    the CUDA compiler of the same version as torch's (12.8 for cu128). By default, the one conda put in
+REM                    that environment: conda install -c conda-forge cuda-nvcc=12.8 cuda-cudart-dev=12.8 cuda-cccl=12.8
 REM   CUDA_LIB_HEADERS an installed toolkit's include folder, for the cuBLAS, cuSPARSE and cuSOLVER headers that torch
 REM                    names and a compiler-only folder lacks. They are only declared here, never called.
 setlocal
 if "%~1"=="" (echo Usage: build_windows.bat path\to\python.exe & exit /b 1)
 set "PY=%~f1"
 set "ROOT=%~dp0"
-if not defined PCD_CUDA_HOME set "PCD_CUDA_HOME=%USERPROFILE%\miniconda3\envs\cuda128-build\Library"
+if not defined PCD_CUDA_HOME for %%d in ("%PY%") do set "PCD_CUDA_HOME=%%~dpdLibrary"
 REM A machine-wide CUDA_HOME can name another version, so it is replaced here.
 set "CUDA_HOME=%PCD_CUDA_HOME%"
 if not defined CUDA_LIB_HEADERS set "CUDA_LIB_HEADERS=%ProgramFiles%\NVIDIA GPU Computing Toolkit\CUDA\v13.0\include"
